@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveX | Premium Vehicle Rentals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🚗</span> DriveX
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" onclick="switchTab('home')">Home</button>
+                <button class="nav-btn" onclick="switchTab('admin')">Admin Dashboard</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- HOME PAGE (USER PANEL) -->
+        <div id="home-panel" class="tab-content active fade-in">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">Find Your Perfect Drive</h1>
+                    <p class="hero-subtitle">Premium cars, bikes, and trucks available for rent at the best prices.
+                        Experience the journey with DriveX.</p>
+                </div>
+            </section>
+
+            <!-- Booking Section -->
+            <section class="booking-container">
+                <div class="glass-card" id="booking-section">
+                    <div class="card-header">
+                        <h2>Quick Booking</h2>
+                        <p>Select a vehicle and dates to get your instant quote.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group w-full">
+                            <label for="b-vehicle">Select Vehicle</label>
+                            <select id="b-vehicle" class="modern-input">
+                                <option value="">-- No Vehicles Available --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row flex-mobile-col">
+                        <div class="form-group">
+                            <label for="b-days">Rental Duration (Days)</label>
+                            <input type="number" id="b-days" class="modern-input" placeholder="e.g., 3" min="1">
+                        </div>
+                        <div class="form-group checkbox-wrapper">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="b-weekend">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-label">Includes Weekend?</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary w-full pulse-btn" onclick="handleBooking()">Calculate & Book Now</button>
+
+                    <div id="b-result" class="booking-result hidden">
+                        <div class="receipt">
+                            <h3>Booking Summary</h3>
+                            <div class="receipt-row">
+                                <span>Base Price</span>
+                                <span>₹<span id="res-base">0.00</span></span>
+                            </div>
+                            <div class="receipt-row text-green">
+                                <span>Discount (10%)</span>
+                                <span>-₹<span id="res-discount">0.00</span></span>
+                            </div>
+                            <div class="receipt-row text-yellow">
+                                <span>Extra Charges</span>
+                                <span>+₹<span id="res-extra">0.00</span></span>
+                            </div>
+                            <div class="receipt-divider"></div>
+                            <div class="receipt-row total">
+                                <span>Final Total</span>
+                                <span class="text-gradient">₹<span id="res-total">0.00</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ADMIN DASHBOARD -->
+        <div id="admin-panel" class="tab-content hidden fade-in">
+            <div class="dashboard-header">
+                <h2>Admin Dashboard</h2>
+                <p>Manage fleet and view booking history.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Add Vehicle Section -->
+                <div class="glass-card">
+                    <div class="card-header">
+                        <h3>Add New Vehicle</h3>
+                    </div>
+                    <div class="form-group mb-4">
+                        <label for="v-name">Vehicle Name</label>
+                        <input type="text" id="v-name" class="modern-input" placeholder="e.g., Hyundai Creta">
+                    </div>
+                    <div class="form-group mb-4">
+                        <label for="v-rent">Rent Per Day (₹)</label>
+                        <input type="number" id="v-rent" class="modern-input" placeholder="e.g., 1500" min="1">
+                    </div>
+                    <div class="form-group mb-4">
+                        <label for="v-type">Vehicle Category</label>
+                        <select id="v-type" class="modern-input">
+                            <option value="Car">Car</option>
+                            <option value="Bike">Bike</option>
+                            <option value="Truck">Truck</option>
+                        </select>
+                    </div>
+
+                    <!-- Dynamic Fields -->
+                    <div id="dynamic-fields" class="dynamic-group">
+                        <!-- Injected via JS -->
+                    </div>
+
+                    <div id="v-error" class="error-msg"></div>
+                    <button class="btn-primary w-full" onclick="addVehicle()">Add to Fleet</button>
+                </div>
+
+                <div class="dashboard-right">
+                    <!-- Fleet List Section -->
+                    <div class="glass-card">
+                        <div class="card-header">
+                            <h3>Current Fleet</h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Rent/Day</th>
+                                        <th>Specs</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fleet-list">
+                                    <!-- Injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Booking History Section -->
+                    <div class="glass-card mt-6">
+                        <div class="card-header flex-between">
+                            <h3>Recent Bookings</h3>
+                            <div class="revenue-pill">
+                                Total Revenue: <span class="text-gradient font-bold">₹<span
+                                        id="total-revenue">0.00</span></span>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Vehicle</th>
+                                        <th>Type</th>
+                                        <th>Days</th>
+                                        <th>Weekend</th>
+                                        <th>Total Cost</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-list">
+                                    <!-- Injected via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="revenue-breakdown mt-6">
+                            <h4>Revenue by Vehicle</h4>
+                            <ul id="revenue-by-vehicle-list" class="revenue-list">
+                                <!-- Injected via JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
